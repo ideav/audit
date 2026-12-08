@@ -50,3 +50,19 @@
 ## Лицензия
 
 MIT, см. `LICENSE`.
+
+## Документы платформы Интеграм (`docs/`)
+
+Публичная копия документов, на которые ссылаются сайты, боты и ИИ-агенты (репозиторий кода `ideav/crm`
+приватный; публичный дистрибутив ядра — `ideav/integram`). Пути совпадают с прежними `docs/<путь>`.
+
+- `docs/kb/` — база знаний Интеграм (индекс — `docs/kb/README.md`).
+- `docs/integram-article-reviews/` — разборы статей про Excel, Google Sheets, Airtable и Notion с картинками.
+- `docs/integram-app-workflow.md`, `docs/integram-app-workflow-short.md` — как агент строит приложение на Интеграм.
+- `docs/query-engine-capabilities.md`, `docs/query-as-stored-procedure.md`, `docs/integram-reports.md` — запросы и отчёты.
+- `docs/CHART_CUSTOM_OPTIONS.md` — настройки диаграмм; `docs/petfood_checklist_tz.md` — пример ТЗ.
+- `docs/integram_airflow_dwh_runbook.md` — выгрузка в DWH.
+- `docs/WORKSPACE_DEVELOPMENT_GUIDE.md`, `docs/StructureRules.md`, `docs/UI_UX_GUIDELINES.md`, `docs/MCP.md`,
+  `docs/INTEGRAM_MCP_GUIDE.md`, `docs/UPDATE_SCRIPT.md` и другие документы, на которые ведут ссылки из перечисленных.
+
+Ссылки на задачи `ideav/crm#N` в тексте оставлены как номера: репозиторий задач закрыт.
