@@ -7,10 +7,10 @@
 | Параметр | Значение |
 |---|---|
 | Хост | `https://integram.io` |
-| Инстанс | `r7ohr` |
+| Инстанс | `mydb` |
 | Отчёт (объект) | `17021` |
 | Формат вывода | `JSON_KV` — строки данных (массив «ключ→значение»); `JSON` — метаданные/схема (`columns`) |
-| Полный URL | `https://integram.io/r7ohr/report/17021?JSON_KV` |
+| Полный URL | `https://integram.io/mydb/report/<id_отчёта>?JSON_KV` |
 | Метод | `GET` |
 
 `?JSON_KV` в query-строке обязателен: он переключает отчёт в машинный JSON.
@@ -60,17 +60,17 @@
 
 ### Вариант через API (если удобнее скриптом)
 Поля и уровни — из базы знаний Integram (`docs/kb/roles.md`). `_xsrf` берётся из
-`GET /r7ohr/xsrf?JSON`; выполняется под токеном админа базы. Уровни: `52`=BARRED, `53`=READ, `54`=WRITE.
+`GET /mydb/xsrf?JSON`; выполняется под токеном админа базы. Уровни: `52`=BARRED, `53`=READ, `54`=WRITE.
 
 ```bash
 # 1) роль (t42=название, t135=описание)
-POST /r7ohr/_m_new/42?JSON=1   -F token=<admin> -F _xsrf=<xsrf> -F up=1 \
+POST /mydb/_m_new/42?JSON=1   -F token=<admin> -F _xsrf=<xsrf> -F up=1 \
      -F t42='DWH / Airflow' -F t135='read-only'
 # 2) грант роли на чтение отчёта 17021  (t116=объект, t136=53=READ)
-POST /r7ohr/_m_new/116?JSON=1  -F token=<admin> -F _xsrf=<xsrf> -F up=<roleId> \
+POST /mydb/_m_new/116?JSON=1  -F token=<admin> -F _xsrf=<xsrf> -F up=<roleId> \
      -F t116=17021 -F t136=53
 # 3) пользователь с токеном (t18=логин, t115=роль, t125=токен, t33=ФИО)
-POST /r7ohr/_m_new/18?JSON=1   -F token=<admin> -F _xsrf=<xsrf> -F up=1 \
+POST /mydb/_m_new/18?JSON=1   -F token=<admin> -F _xsrf=<xsrf> -F up=1 \
      -F t18=airflow -F t115=<roleId> -F t125=<ТОКЕН> -F t33='DWH Airflow'
 ```
 
@@ -100,7 +100,7 @@ Authorization: Bearer <ТОКЕН>
 TOKEN='CvDyY7dJCsoIzM+9NiNqw2TS038kA'   # заменить на боевой токен DWH
 curl -sS \
   -H "Authorization: Bearer $TOKEN" \
-  'https://integram.io/r7ohr/report/17021?JSON_KV'
+  'https://integram.io/mydb/report/<id_отчёта>?JSON_KV'
 ```
 
 Ожидаемый успешный ответ — JSON-массив строк отчёта. Пример формы:
@@ -145,7 +145,7 @@ with DAG(
         task_id="fetch_report_17021",
         http_conn_id="integram_api",
         method="GET",
-        endpoint="/r7ohr/report/17021?JSON_KV",
+        endpoint="/mydb/report/<id_отчёта>?JSON_KV",
         headers={"Authorization": f"Bearer {conn.password}"},
         response_filter=lambda r: r.json(),   # вернёт распарсенный JSON в XCom
         log_response=False,                   # не писать тело (и токен) в лог
@@ -163,7 +163,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.models import Variable
 
-URL = "https://integram.io/r7ohr/report/17021?JSON_KV"
+URL = "https://integram.io/mydb/report/<id_отчёта>?JSON_KV"
 
 def fetch(**_):
     token = Variable.get("integram_token")           # секрет из Airflow
