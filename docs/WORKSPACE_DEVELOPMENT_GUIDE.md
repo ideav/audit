@@ -80,7 +80,7 @@
   | `{_global_.action}` | идентификатор текущего рабочего места |
   | `{_global_.user}` / `{_global_.user_id}` | логин и числовой ID пользователя |
   | `{_global_.role}` / `{_global_.role_id}` | роль и её ID |
-  | `{_global_.token}` | токен сессии |
+  | `{_global_.token}` | токен сессии; при входе по Basic — производный токен `u.<срок>.<id>.<подпись>` на 30 дней, не ключ API |
   | `{_global_.xsrf}` | XSRF-токен для POST-запросов (см. раздел 4) |
   | `{_global_.id}` | ID текущего объекта/ресурса |
   | `{_global_.grants}` | base64-JSON прав доступа: `JSON.parse(atob('{_global_.grants}'))` (`templates/main.html` (строка `grants=JSON.parse(atob(...))`)) |
