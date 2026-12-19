@@ -26,6 +26,7 @@
 | SQL-доступ пользователя: внешний SQL-клиент, SSH-туннель | [../ext-views.md](../ext-views.md) | _ext_rebuild, вкладка SQL-доступ, ext_<db>, вьюхи по правам роли, DBeaver, ODBC, ssh -L, dbtunnel, ext-ssh-tunnel.sh, INTEGRAM_EXT_* |
 | Шаблоны баз: фиксация, модерация, создание базы из шаблона | [db-templates.md](db-templates.md) | шаблон базы, _tpl_list, _tpl_publish, _tpl_status, реестр, registry.json, версия, модерация, INTEGRAM_TPL_MODERATORS, снимок, newDb, Tpl_deploy, ЛК, _new_db, template= |
 | Деплой: update.php, PR, worktree | [deploy.md](deploy.md) | update.php, update.conf, форк unidel2035, git worktree, ветки, шаблон базы, TEMPLATES, newDb |
+| Гейт: прогон тестовой сети, php-мерки | [gate.md](gate.md) | run-tests.sh, crm-gate, docker, php -n, pdo_sqlite, undefined symbol, mysqli стабы, extension=, красные main |
 | Дэшборд / финмодель `dash` | [dashboard.md](dashboard.md) | Дэшборд 559, Лист, Панель, RG, Строка, Значение, period, RGtype, RGcolumns, Метка, формулы, словарь периодов |
 | Дэшборд: устройство кода и развитие | [dashboard-dev.md](dashboard-dev.md) | dash.js, dash-optimize.js, dash-import, конвейер загрузки, data-src, формулы, eval, правка ячеек, viz-настройки, плитки, opti, развитие дэшборда, подсветка влияющих ячеек |
 | Колонки-кнопки: ссылка, промпт ИИ, формула, запрос | [button-columns.md](button-columns.md) | BUTTON, тип 7, _d_action, action, промпт, формула, ИИ-колонка, [ID], [VAL], {Колонка}, записать результат, триггер, при создании, при изменении, при удалении, при показе, CREATE, UPDATE, DELETE, READ, on, when, recompute, от имени, user, _m_action, конфликты, проверка перед записью, check, запрет записи, отказ с сообщением |
@@ -217,3 +218,5 @@
 ## Грабли
 - **Симптом:** … → **Причина:** … → **Фикс:** … *(дата, PR/issue)*
 ```
+| php-мерка падает `undefined symbol php_pdo_unregister_driver` на `php -n -d extension=pdo_sqlite` | `-n` отключает ini и `pdo` из conf.d не загружен — pdo_sqlite-меркам дефолтный ini (простое `php`) | [gate.md](gate.md) |
+| `-d extension=a,b` не загрузило оба расширения | запятая в значении `-d extension=` не разделяет — отдельными `-d` или дефолтный ini | [gate.md](gate.md) |
